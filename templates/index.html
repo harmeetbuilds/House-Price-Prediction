@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indian House Price Prediction</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card">
+        <h2>🏡 Indian House Price Prediction</h2>
+        <p class="subtitle">
+          Enter property details to get an accurate ML prediction
+        </p>
+
+        <form action="/predict" method="POST">
+          <div class="row">
+            <div class="col">
+              <label>Area (sq ft)</label>
+              <input type="number" name="area" required />
+            </div>
+            <div class="col">
+              <label>Bedrooms</label>
+              <input type="number" name="bedrooms" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Bathrooms</label>
+              <input type="number" name="bathrooms" required />
+            </div>
+            <div class="col">
+              <label>Stories</label>
+              <input type="number" name="stories" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Parking</label>
+              <input type="number" name="parking" required />
+            </div>
+
+            <div class="col">
+              <label>Main Road</label>
+              <select name="mainroad">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Air Conditioning</label>
+              <select name="airconditioning">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            <div class="col">
+              <label>Preferred Area</label>
+              <select name="prefarea">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Furnishing Status</label>
+              <select name="furnishingstatus" required>
+                <option value="furnished">Furnished</option>
+                <option value="semi-furnished">Semi-Furnished</option>
+                <option value="unfurnished">Unfurnished</option>
+              </select>
+            </div>
+
+            <div class="col">
+              <label>Location</label>
+              <select name="location">
+                <option value="prime">Prime</option>
+                <option value="standard">Standard</option>
+                <option value="outskirts">Outskirts</option>
+              </select>
+            </div>
+          </div>
+
+          <label>City</label>
+          <select name="city" class="full">
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="gurugram">Gurugram</option>
+            <option value="pune">Pune</option>
+            <option value="hyderabad">Hyderabad</option>
+            <option value="chennai">Chennai</option>
+            <option value="noida">Noida</option>
+            <option value="jaipur">Jaipur</option>
+            <option value="lucknow">Lucknow</option>
+            <option value="ahmedabad">Ahmedabad</option>
+            <option value="indore">Indore</option>
+            <option value="kolkata">Kolkata</option>
+          </select>
+
+          <button class="btn" type="submit">Predict Price</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
