@@ -1,60 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Indian House Price Prediction</title>
-    <link rel="stylesheet" href="/static/style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Indian House Price — Predict</title>
+    <link href="/static/style.css" rel="stylesheet" />
   </head>
-
   <body>
-    <div class="container">
-      <div class="card">
-        <h2>🏡 Indian House Price Prediction</h2>
-        <p class="subtitle">
-          Enter property details to get an accurate ML prediction
-        </p>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">🏠</div>
+          <div class="brand-text">
+            <h1>House Price Prediction</h1>
+            <p class="muted">Tier 1 & 2 Indian Cities</p>
+          </div>
+        </div>
+        <nav class="top-actions">
+          <span class="version">v1.4</span>
+        </nav>
+      </header>
 
-        <form action="/predict" method="POST">
-          <div class="row">
-            <div class="col">
+      <main class="main">
+        <section class="card form-card">
+          <h2>Get an instant estimate</h2>
+          <p class="subtitle">
+            Enter the property details below — the model will return a realistic
+            market estimate.
+          </p>
+
+          <form
+            id="predictForm"
+            action="/predict"
+            method="post"
+            class="form-grid"
+          >
+            <div class="field">
               <label>Area (sq ft)</label>
-              <input type="number" name="area" required />
+              <input name="area" type="number" step="0.1" required />
             </div>
-            <div class="col">
+
+            <div class="field">
               <label>Bedrooms</label>
-              <input type="number" name="bedrooms" required />
+              <input name="bedrooms" type="number" min="0" required />
             </div>
-          </div>
 
-          <div class="row">
-            <div class="col">
+            <div class="field">
               <label>Bathrooms</label>
-              <input type="number" name="bathrooms" required />
+              <input name="bathrooms" type="number" min="0" required />
             </div>
-            <div class="col">
+
+            <div class="field">
               <label>Stories</label>
-              <input type="number" name="stories" required />
+              <input name="stories" type="number" min="0" required />
             </div>
-          </div>
 
-          <div class="row">
-            <div class="col">
+            <div class="field">
               <label>Parking</label>
-              <input type="number" name="parking" required />
+              <input name="parking" type="number" min="0" required />
             </div>
 
-            <div class="col">
+            <div class="field">
               <label>Main Road</label>
               <select name="mainroad">
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>
             </div>
-          </div>
 
-          <div class="row">
-            <div class="col">
+            <div class="field">
               <label>Air Conditioning</label>
               <select name="airconditioning">
                 <option value="yes">Yes</option>
@@ -62,17 +76,15 @@
               </select>
             </div>
 
-            <div class="col">
+            <div class="field">
               <label>Preferred Area</label>
               <select name="prefarea">
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>
             </div>
-          </div>
 
-          <div class="row">
-            <div class="col">
+            <div class="field">
               <label>Furnishing Status</label>
               <select name="furnishingstatus" required>
                 <option value="furnished">Furnished</option>
@@ -81,7 +93,7 @@
               </select>
             </div>
 
-            <div class="col">
+            <div class="field">
               <label>Location</label>
               <select name="location">
                 <option value="prime">Prime</option>
@@ -89,28 +101,76 @@
                 <option value="outskirts">Outskirts</option>
               </select>
             </div>
-          </div>
 
-          <label>City</label>
-          <select name="city" class="full">
-            <option value="mumbai">Mumbai</option>
-            <option value="delhi">Delhi</option>
-            <option value="bangalore">Bangalore</option>
-            <option value="gurugram">Gurugram</option>
-            <option value="pune">Pune</option>
-            <option value="hyderabad">Hyderabad</option>
-            <option value="chennai">Chennai</option>
-            <option value="noida">Noida</option>
-            <option value="jaipur">Jaipur</option>
-            <option value="lucknow">Lucknow</option>
-            <option value="ahmedabad">Ahmedabad</option>
-            <option value="indore">Indore</option>
-            <option value="kolkata">Kolkata</option>
-          </select>
+            <div class="field fullwidth">
+              <label>City</label>
+              <select name="city" required>
+                <option value="mumbai">Mumbai</option>
+                <option value="delhi">Delhi</option>
+                <option value="bangalore">Bangalore</option>
+                <option value="gurugram">Gurugram</option>
+                <option value="pune">Pune</option>
+                <option value="hyderabad">Hyderabad</option>
+                <option value="chennai">Chennai</option>
+                <option value="noida">Noida</option>
+                <option value="jaipur">Jaipur</option>
+                <option value="lucknow">Lucknow</option>
+                <option value="ahmedabad">Ahmedabad</option>
+                <option value="indore">Indore</option>
+                <option value="kolkata">Kolkata</option>
+              </select>
+            </div>
 
-          <button class="btn" type="submit">Predict Price</button>
-        </form>
+            <div class="actions fullwidth">
+              <button id="predictBtn" class="btn primary" type="submit">
+                Predict Price
+              </button>
+              <button type="reset" class="btn ghost">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card info-card">
+          <h3>Tips</h3>
+          <ul>
+            <li>Use accurate area and bedroom values for best results.</li>
+            <li>Model trained on Tier 1 & 2 cities only.</li>
+            <li>Results show market estimate (approx).</li>
+          </ul>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <small
+          >Built By Raj Yadav , Harmeet Singh and Harsh Jadon • HousePrice
+          Prediction</small
+        >
+      </footer>
+    </div>
+
+    <!-- Loading overlay shown on submit -->
+    <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <p class="loader-text">Crunching market numbers…</p>
+        <div class="progress-dots"><span></span><span></span><span></span></div>
       </div>
     </div>
+
+    <script>
+      // Show overlay on form submit (gives premium feel)
+      const form = document.getElementById("predictForm");
+      const overlay = document.getElementById("loadingOverlay");
+      const btn = document.getElementById("predictBtn");
+
+      form.addEventListener("submit", function (e) {
+        // show overlay immediately so user sees the animation
+        overlay.setAttribute("aria-hidden", "false");
+        overlay.style.display = "flex";
+        btn.disabled = true;
+        btn.innerText = "Predicting...";
+        // allow normal form submission to proceed (server will respond)
+      });
+    </script>
   </body>
 </html>

@@ -58,8 +58,8 @@ def predict():
 
     final_price = format_price(raw_price)
 
-    # Return result page
-    return render_template("result.html", price=final_price)
+    # Pass both formatted and raw numeric price for animation
+    return render_template("result.html", price=final_price, raw_price=float(raw_price))
 
 
 if __name__ == "__main__":

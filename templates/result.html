@@ -1,21 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Prediction Result</title>
-    <link rel="stylesheet" href="/static/result.css" />
+    <link href="/static/result.css" rel="stylesheet" />
   </head>
-
   <body>
-    <div class="container">
-      <div class="card animate">
-        <h1>🏡 Predicted House Price</h1>
+    <div class="result-shell">
+      <div class="result-card">
+        <div class="check-wrap">
+          <svg
+            class="checkmark"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 52 52"
+          >
+            <circle class="check-circle" cx="26" cy="26" r="25" fill="none" />
+            <path class="check-tick" fill="none" d="M14 27 l8 8 16 -16" />
+          </svg>
+        </div>
 
-        <p class="price">{{ price }}</p>
+        <h1>Prediction Complete</h1>
+        <p class="subtitle">Estimated market price for the property</p>
 
-        <a href="/" class="btn">🔙 Predict Again</a>
+        <!-- priceText displays formatted string -->
+        <div class="price-box">
+          <div id="priceText" class="price" data-raw="{{ raw_price }}">
+            {{ price }}
+          </div>
+        </div>
+
+        <div class="actions">
+          <a href="/" class="btn">🔙 Predict Again</a>
+        </div>
       </div>
+
+      <footer class="result-footer">
+        <small
+          >Model trained on Tier 1 & 2 Indian cities • For demo purposes</small
+        >
+      </footer>
     </div>
+
+    <script>
+      // Count-up animation: reads raw numeric from data-raw and formats while counting
+      (function () {
+        const el = document.getElementById("priceText");
+        const raw = parseFloat(el.getAttribute("data-raw")) || 0;
+        const target = raw;
+        // If small number, just show directly
+        if (!target || target < 1000) {
+          // leave current formatted text from server
+          return;
+        }
+        // Determine unit for smooth count-up:
+        let unit = "";
+        let start = 0;
+        let end = target;
+        // If >= 1e7 => show Crore, count in lakhs maybe
+        if (target >= 1e7) {
+          unit = " Crore";
+          start = 0;
+          end = target / 1e7;
+          formatFn = (v) => "₹" + v.toFixed(2) + " Crore";
+        } else if (target >= 1e5) {
+          unit = " Lakh";
+          start = 0;
+          end = target / 1e5;
+          formatFn = (v) => "₹" + v.toFixed(2) + " Lakh";
+        } else {
+          unit = "";
+          start = 0;
+          end = target;
+          formatFn = (v) => "₹" + Math.round(v).toLocaleString();
+        }
+
+        const duration = 1200; // ms
+        const frameRate = 60;
+        const totalFrames = Math.round((duration / 1000) * frameRate);
+        let frame = 0;
+
+        const ticker = setInterval(() => {
+          frame++;
+          const progress = frame / totalFrames;
+          // easeOutCubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = start + (end - start) * eased;
+          el.textContent = formatFn(current);
+          if (frame === totalFrames) {
+            clearInterval(ticker);
+            // final ensure
+            el.textContent = formatFn(end);
+          }
+        }, Math.round(duration / totalFrames));
+      })();
+    </script>
   </body>
 </html>
